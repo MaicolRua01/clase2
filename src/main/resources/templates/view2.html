@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #87CEEB, #B0E0E6);
+        }
+
+        table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #0d6efd; /* azul bootstrap */
+            color: white;
+        }
+
+        td {
+            color: black;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-center text-dark mb-4">📊 Estadísticas de escalas</h1>
+
+    <table class="table table-bordered text-center shadow">
+        <thead>
+        <tr>
+            <th>Concepto</th>
+            <th>Valor</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Vuelos</td>
+            <td th:text="${conteo}"></td>
+        </tr>
+        <tr>
+            <td>Total Escalas</td>
+            <td th:text="${sumatotal}"></td>
+        </tr>
+        <tr>
+            <td>Promedio</td>
+            <td th:text="${promedio}"></td>
+        </tr>
+        <tr>
+            <td>Mínimo</td>
+            <td th:text="${min}"></td>
+        </tr>
+        <tr>
+            <td>Máximo</td>
+            <td th:text="${max}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a th:href="@{/}" class="btn btn-primary">⬅ Volver</a>
+    </div>
+</div>
+
+</body>
+</html>

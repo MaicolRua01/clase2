@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mayor Escala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #87CEEB, #B0E0E6);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5 text-center">
+    <h1 class="text-dark mb-4">🏆 Escala con más vuelos</h1>
+
+    <div th:if="${mayorEscala != null}" class="card p-4 shadow">
+        <p><strong>Ciudad:</strong> <span th:text="${mayorEscala.ciudad}"></span></p>
+        <p><strong>Destino:</strong> <span th:text="${mayorEscala.destino}"></span></p>
+        <p><strong>Vuelos:</strong> <span th:text="${mayorEscala.numVuelos}"></span></p>
+    </div>
+
+    <div th:if="${mayorEscala == null}">
+        <p>No hay datos disponibles.</p>
+    </div>
+
+    <a th:href="@{/}" class="btn btn-primary mt-4">⬅ Volver</a>
+</div>
+
+</body>
+</html>
